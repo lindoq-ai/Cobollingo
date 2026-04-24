@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User's learning progress and profile info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "streak": { "type": "number" },
+        "hearts": { "type": "number" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "completedLessons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["uid", "xp", "level", "hearts"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A specific COBOL learning lesson",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "division": { "type": "string", "enum": ["IDENTIFICATION", "ENVIRONMENT", "DATA", "PROCEDURE", "GENERAL"] },
+        "xpReward": { "type": "number" }
+      },
+      "required": ["id", "title", "xpReward"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user progress"
+    },
+    "lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Catalog of lessons"
+    }
+  }
+}
